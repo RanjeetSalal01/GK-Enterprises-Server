@@ -2,7 +2,7 @@ import { Router } from "express";
 import {
   getCompanyInfo,
   saveCompanyInfo,
-} from "../controllers/companyController";
+} from "../controllers/companyController.ts";
 
 const router = Router();
 

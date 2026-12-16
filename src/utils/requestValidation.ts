@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { HttpError } from './HttpError';
+import { HttpError } from './HttpError.ts';
 
 export function parseMongoId(value: unknown, label = 'ID'): mongoose.Types.ObjectId {
   if (typeof value !== 'string' || !mongoose.isValidObjectId(value)) {

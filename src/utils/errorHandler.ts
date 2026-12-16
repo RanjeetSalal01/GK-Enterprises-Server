@@ -1,6 +1,6 @@
 import { ErrorRequestHandler } from "express";
 import mongoose from "mongoose";
-import { HttpError } from "./HttpError";
+import { HttpError } from "./HttpError.ts";
 
 export const errorHandler: ErrorRequestHandler = (
   error,

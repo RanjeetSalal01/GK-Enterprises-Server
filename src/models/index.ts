@@ -1,8 +1,8 @@
 import { getModelForClass } from "@typegoose/typegoose";
-import { Company } from "./Company";
-import { Customer } from "./Customer";
-import { Invoice } from "./Invoice";
-import { Product } from "./Product";
+import { Company } from "./Company.ts";
+import { Customer } from "./Customer.ts";
+import { Invoice } from "./Invoice.ts";
+import { Product } from "./Product.ts";
 
 export const CompanyModel = getModelForClass(Company);
 export const CustomerModel = getModelForClass(Customer);

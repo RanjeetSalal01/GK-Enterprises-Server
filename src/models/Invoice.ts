@@ -1,7 +1,7 @@
 import { index, modelOptions, prop, Ref } from "@typegoose/typegoose";
 import mongoose from "mongoose";
-import { Customer } from "./Customer";
-import { Product } from "./Product";
+import { Customer } from "./Customer.ts";
+import { Product } from "./Product.ts";
 
 class ProductInfo {
   @prop({ ref: () => Product, required: true })

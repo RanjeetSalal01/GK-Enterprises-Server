@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
-import mainRoutes from "./mainRoutes";
-import { errorHandler } from "./utils/errorHandler";
+import mainRoutes from "./mainRoutes.ts";
+import { errorHandler } from "./utils/errorHandler.ts";
 
 const app = express();
 

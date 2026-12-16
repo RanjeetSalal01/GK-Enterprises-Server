@@ -1,6 +1,4 @@
 import { modelOptions, prop } from "@typegoose/typegoose";
-import mongoose from "mongoose";
-import { isGstRate, isNonNegativeDecimal } from "../utils/decimalValidation";
 
 @modelOptions({ schemaOptions: { timestamps: true } })
 export class Product {

@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { CompanyModel } from "../models";
+import { CompanyModel } from "../models/index.ts";
 
 export async function getCompanyInfo(_req: Request, res: Response) {
   const company = await CompanyModel.findOne({

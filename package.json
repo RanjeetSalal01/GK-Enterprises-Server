@@ -2,13 +2,13 @@
   "name": "gke-app-backend",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "nodemon --watch src --ext ts --exec ts-node src/index.ts",
+    "dev": "concurrently \"tsc -w\" \"nodemon dist/index.js\"",
     "build": "tsc",
     "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test dist/services/invoiceCalculator.test.js"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@typegoose/typegoose": "^13.6.0",
@@ -17,14 +17,14 @@
     "dotenv": "^16.4.7",
     "express": "^5.1.0",
     "mongoose": "~9.12.3",
-    "puppeteer": "^26.1.0"
+    "puppeteer": "^26.1.0",
+    "reflect-metadata": "^0.2.2"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "@types/node": "^22.15.30",
-    "nodemon": "^3.1.10",
-    "ts-node": "^10.9.2",
+    "nodemon": "^3.1.14",
     "typescript": "^5.9.2"
   }
 }

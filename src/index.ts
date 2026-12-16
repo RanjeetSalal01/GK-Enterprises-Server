@@ -1,6 +1,6 @@
-import app from "./app";
-import { config } from "./config/env";
-import { connectToDatabase } from "./config/database";
+import app from "./app.ts";
+import { config } from "./config/env.ts";
+import { connectToDatabase } from "./config/database.ts";
 
 async function startServer(): Promise<void> {
   await connectToDatabase(config.mongoUri);
