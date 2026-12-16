@@ -1,6 +1,6 @@
-import app from './app';
-import { config } from './config/env';
-import { connectToDatabase } from './config/database';
+import app from "./app";
+import { config } from "./config/env";
+import { connectToDatabase } from "./config/database";
 
 async function startServer(): Promise<void> {
   await connectToDatabase(config.mongoUri);
@@ -11,6 +11,6 @@ async function startServer(): Promise<void> {
 }
 
 startServer().catch((error: unknown) => {
-  console.error('Failed to start backend:', error);
+  console.error("Failed to start backend:", error);
   process.exitCode = 1;
 });
