@@ -26,6 +26,10 @@ calculation tests.
 
 | Method | Route | Purpose |
 | --- | --- | --- |
+| `GET` | `/api/invoice/getInvoices` | List invoices (supports `page`, `pageSize`, and `search`) |
+| `GET` | `/api/invoice/getInvoiceById/:id` | Read one invoice |
+| `DELETE` | `/api/invoice/deleteInvoice/:id` | Cancel an invoice without removing its record |
+| `POST` | `/api/invoice/createAndUpdateInvoice` | Create an invoice |
 | `GET` | `/api/health` | Check API and MongoDB status |
 | `GET`, `PUT` | `/api/company` | Read/update the single-company profile |
 | `GET` | `/api/customers?search=&page=1&pageSize=20` | Search and paginate customers |
@@ -52,6 +56,47 @@ Set the company profile once with `PUT /api/company`:
   "stateCode": "08"
 }
 ```
+
+### Create an invoice
+
+Send `POST /api/invoice/createAndUpdateInvoice` with a unique `Idempotency-Key`
+header. The customer and every product must already exist. Amounts and tax
+totals are calculated by the backend; do not send invoice totals.
+
+```json
+{
+  "customer": "CUSTOMER_OBJECT_ID",
+  "invoiceDate": "2026-12-18",
+  "buyerOrderNo": "PO-123",
+  "buyerOrderDate": "2026-12-17",
+  "transporter": "Carrier name",
+  "destination": "Jaipur",
+  "productInfo": [
+    {
+      "product": "PRODUCT_OBJECT_ID",
+      "quantity": 2,
+      "rate": 1500,
+      "unit": "pcs",
+      "gst": 18
+    }
+  ],
+  "courierCharges": 0,
+  "notes": []
+}
+```
+
+The seller's state code is read from the first two digits of the company's
+GSTIN, and the buyer's from the customer's GSTIN. Rajasthan GSTINs start with
+`08`; deriving the code from GSTIN avoids a hardcoded state becoming incorrect
+if the registered business state changes. Matching codes use CGST+SGST;
+different codes use IGST. A retry with the same idempotency key and same body
+returns the created invoice; reusing that key for different details returns a
+conflict.
+
+To edit an invoice, send the same request with its `_id`. The invoice is updated
+in place, its invoice number is preserved, and totals are recalculated. The
+`Idempotency-Key` header is required for creation but not for edits. Cancelled
+invoices cannot be edited.
 
 Invoice preview/create/revision bodies use customer and product IDs; quantities
 are decimal strings to avoid binary floating-point inputs:
