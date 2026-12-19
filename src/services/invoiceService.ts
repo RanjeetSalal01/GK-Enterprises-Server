@@ -146,6 +146,7 @@ async function updateInvoice(id: string, input: InvoiceInput) {
           customer.gstin!.slice(0, 2) === sellerGstin.slice(0, 2),
         ),
       },
+      $inc: { pdfVersion: 1 },
     },
     { new: true, runValidators: true },
   ).lean();

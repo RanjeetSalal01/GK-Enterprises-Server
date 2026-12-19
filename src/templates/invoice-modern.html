@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Tax Invoice | Gurukripa Enterprises</title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      :root {
+        color-scheme: light;
+        --ink: #1d2d35;
+        --muted: #697982;
+        --line: #d8e0e3;
+        --soft: #f7f9fa;
+        --accent: #0b7774;
+        --accent-dark: #075e5a;
+        --white: #fff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #e8eef2;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sheet {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 12mm auto;
+        padding: 12mm 13mm;
+        background: var(--white);
+        box-shadow: 0 8px 32px rgb(23 43 58 / 14%);
+      }
+
+      .topline {
+        height: 1.2mm;
+        margin: -12mm -13mm 7mm;
+        background: var(--accent);
+      }
+
+      .masthead {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8mm;
+        padding-bottom: 5mm;
+      }
+
+      .seller {
+        display: grid;
+        grid-template-columns: 23mm minmax(0, 1fr);
+        align-items: center;
+        gap: 4mm;
+        min-width: 0;
+      }
+
+      .logo {
+        display: block;
+        width: 23mm;
+        height: 18mm;
+        object-fit: contain;
+      }
+
+      .company-name {
+        margin: 0 0 1.5mm;
+        color: var(--ink);
+        font-size: 15pt;
+        letter-spacing: 0.02em;
+        line-height: 1.15;
+      }
+
+      .business-description,
+      .seller-address {
+        margin: 0;
+        color: var(--muted);
+        font-size: 7.5pt;
+        line-height: 1.5;
+      }
+
+      .seller-address {
+        margin-top: 1mm;
+      }
+
+      .seller-ids {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1mm 5mm;
+        margin-top: 2mm;
+        color: var(--ink);
+        font-size: 7.5pt;
+      }
+
+      .invoice-heading {
+        flex: 0 0 auto;
+        text-align: right;
+      }
+
+      .invoice-heading h1 {
+        margin: 0;
+        color: var(--accent-dark);
+        font-size: 21pt;
+        letter-spacing: 0.06em;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .invoice-heading p {
+        margin: 2mm 0 0;
+        color: var(--muted);
+        font-size: 8pt;
+      }
+
+      .invoice-overview {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        margin: 5mm 0 7mm;
+        padding: 1mm 0 3mm;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .invoice-number-card,
+      .date-card {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .invoice-number-card {
+        padding: 0;
+      }
+
+      .eyebrow {
+        display: block;
+        margin-bottom: 1mm;
+        color: var(--muted);
+        font-size: 7pt;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .invoice-number {
+        color: var(--ink);
+        font-size: 13pt;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .date-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-end;
+        padding: 0;
+        text-align: right;
+      }
+
+      .date-value {
+        font-size: 10pt;
+        font-weight: 700;
+      }
+
+      .parties {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8mm;
+        margin-bottom: 7mm;
+      }
+
+      .info-card {
+        min-width: 0;
+        padding: 0;
+      }
+
+      .info-card + .info-card {
+        padding-left: 0;
+      }
+
+      .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 2mm;
+        margin: 0 0 2.5mm;
+        color: var(--muted);
+        font-size: 7.5pt;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .card-heading::before {
+        display: none;
+      }
+
+      .buyer-name {
+        margin: 0 0 1mm;
+        font-size: 11pt;
+        font-weight: 700;
+      }
+
+      .buyer-address {
+        margin: 0 0 2mm;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .detail-list {
+        display: grid;
+        grid-template-columns: minmax(26mm, auto) minmax(0, 1fr);
+        gap: 1.4mm 2mm;
+        margin: 0;
+        line-height: 1.3;
+      }
+
+      .detail-list dt {
+        color: var(--muted);
+      }
+
+      .detail-list dd {
+        margin: 0;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .shipping-list {
+        grid-template-columns: minmax(25mm, auto) minmax(0, 1fr);
+      }
+
+      .items-wrap {
+        overflow-x: auto;
+      }
+
+      .items {
+        width: 100%;
+        border: 0;
+        border-collapse: collapse;
+        border-spacing: 0;
+        border-radius: 0;
+        table-layout: fixed;
+        overflow: visible;
+      }
+
+      .items th,
+      .items td {
+        padding: 2.5mm 1.2mm;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: middle;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      .items th {
+        border-bottom: 1px solid var(--ink);
+        background: transparent;
+        color: var(--muted);
+        font-size: 7.2pt;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .items tbody tr:nth-child(even) {
+        background: var(--soft);
+      }
+
+      .items .serial {
+        width: 6%;
+        text-align: center;
+      }
+
+      .items .particulars {
+        width: 20%;
+      }
+
+      .items .hsn {
+        width: 9%;
+        text-align: center;
+      }
+
+      .items .gst {
+        width: 7%;
+        text-align: center;
+      }
+
+      .items .part-no {
+        width: 13%;
+      }
+
+      .items .qty {
+        width: 6%;
+        text-align: center;
+      }
+
+      .items .unit {
+        width: 8%;
+        text-align: center;
+      }
+
+      .items .rate {
+        width: 14%;
+      }
+
+      .items .amount {
+        width: 17%;
+      }
+
+      .items .description {
+        text-align: left;
+        font-weight: 700;
+      }
+
+      .items .number {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .summary {
+        display: grid;
+        grid-template-columns: 1fr 0.9fr;
+        gap: 10mm;
+        margin-top: 7mm;
+        padding-bottom: 5mm;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .bank-card,
+      .totals-card {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .bank-card .card-heading,
+      .totals-card .card-heading {
+        margin-bottom: 3mm;
+      }
+
+      .bank-name {
+        margin: 0 0 2mm;
+        font-size: 9.5pt;
+        font-weight: 700;
+      }
+
+      .bank-list {
+        display: grid;
+        grid-template-columns: 25mm minmax(0, 1fr);
+        gap: 1.4mm 2mm;
+        margin: 0;
+        line-height: 1.3;
+      }
+
+      .bank-list dt {
+        color: var(--muted);
+      }
+
+      .bank-list dd {
+        margin: 0;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .jurisdiction {
+        margin: 3mm 0 0;
+        color: var(--muted);
+        font-size: 7.5pt;
+      }
+
+      .totals-list {
+        display: grid;
+        gap: 1.8mm;
+        margin: 0;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 3mm;
+        line-height: 1.3;
+      }
+
+      .total-row dt {
+        color: var(--muted);
+      }
+
+      .total-row dd {
+        margin: 0;
+        font-weight: 600;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .total-row--grand {
+        margin-top: 1mm;
+        padding: 2.5mm 0 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .total-row--grand dt,
+      .total-row--grand dd {
+        color: var(--accent-dark);
+        font-size: 12pt;
+        font-weight: 700;
+      }
+
+      .amount-words {
+        margin-top: 4mm;
+        padding: 3mm 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: transparent;
+      }
+
+      .amount-words p {
+        margin: 0;
+        line-height: 1.4;
+      }
+
+      .amount-words strong {
+        margin-right: 1mm;
+        color: var(--muted);
+        font-size: 7pt;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .footer {
+        display: grid;
+        grid-template-columns: 1fr 0.72fr;
+        gap: 7mm;
+        margin-top: 5mm;
+        padding-top: 4mm;
+        border-top: 1px solid var(--line);
+      }
+
+      .notes h2 {
+        margin: 0 0 2mm;
+        color: var(--accent-dark);
+        font-size: 8pt;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .notes ol {
+        margin: 0;
+        padding-left: 4mm;
+        color: var(--muted);
+        font-size: 7.5pt;
+        line-height: 1.5;
+      }
+
+      .notes li + li {
+        margin-top: 0.8mm;
+      }
+
+      .signature {
+        display: flex;
+        min-height: 27mm;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1mm 2mm 0;
+        text-align: center;
+      }
+
+      .signature-company {
+        font-size: 8pt;
+        font-weight: 700;
+      }
+
+      .signature-line {
+        width: 100%;
+        padding-top: 2mm;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 7.5pt;
+      }
+
+      @media screen and (max-width: 760px) {
+        .sheet {
+          width: 100%;
+          min-height: 100vh;
+          margin: 0;
+          padding: 8mm 6mm;
+          box-shadow: none;
+        }
+
+        .topline {
+          margin: -8mm -6mm 6mm;
+        }
+
+        .masthead {
+          gap: 4mm;
+        }
+
+        .seller {
+          grid-template-columns: 17mm minmax(0, 1fr);
+          gap: 2mm;
+        }
+
+        .logo {
+          width: 17mm;
+        }
+
+        .company-name {
+          font-size: 11pt;
+        }
+
+        .invoice-heading h1 {
+          font-size: 16pt;
+        }
+
+        .parties,
+        .summary,
+        .footer {
+          grid-template-columns: 1fr;
+        }
+
+        .info-card + .info-card {
+          padding: 0;
+        }
+      }
+
+      @media print {
+        html,
+        body {
+          width: 210mm;
+          min-height: 297mm;
+          background: var(--white);
+        }
+
+        .sheet {
+          width: 210mm;
+          min-height: 297mm;
+          margin: 0;
+          box-shadow: none;
+        }
+
+        .items-wrap {
+          overflow: visible;
+        }
+
+        .items {
+          min-width: 0;
+        }
+
+        .masthead,
+        .invoice-overview,
+        .parties,
+        .items tr,
+        .summary,
+        .amount-words,
+        .footer {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <div class="topline" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="seller">
+          <img class="logo" src="./gke-logo.jpg" alt="Gurukripa Enterprises logo" />
+          <div>
+            <h2 class="company-name">Gurukripa Enterprises</h2>
+            <p class="business-description">Deals in mining &amp; commercial equipments</p>
+            <p class="seller-address">
+              59-Shastri Nagar, Opposite Major Morning Complex, Sector-14,<br />
+              Udaipur (Rajasthan) 313002
+            </p>
+            <div class="seller-ids">
+              <span><strong>GSTIN</strong> 08BDKPS9264E1Z0</span>
+              <span><strong>PAN</strong> BDKPS9264E</span>
+            </div>
+          </div>
+        </div>
+        <div class="invoice-heading">
+          <h1>Tax Invoice</h1>
+        </div>
+      </header>
+
+      <section class="invoice-overview" aria-label="Invoice details">
+        <div class="invoice-number-card">
+          <span class="eyebrow">Invoice number</span>
+          <span class="invoice-number">INV-2026-052</span>
+        </div>
+        <div class="date-card">
+          <span class="eyebrow">Invoice date</span>
+          <span class="date-value">09-12-2026</span>
+        </div>
+      </section>
+
+      <section class="parties" aria-label="Buyer and delivery information">
+        <section class="info-card">
+          <h2 class="card-heading">Bill to</h2>
+          <p class="buyer-name">Chetak Enterprises Ltd.</p>
+          <p class="buyer-address">
+            Village- Guru Ki Beh Sahib Gurdwara Boparai<br />
+            (Mehta Road) Dist.- Amritsar -143116
+          </p>
+          <dl class="detail-list">
+            <dt>Buyer GSTIN</dt>
+            <dd>03AACCC1498H1ZU</dd>
+            <dt>Buyer PAN</dt>
+            <dd>-</dd>
+          </dl>
+        </section>
+
+        <section class="info-card">
+          <h2 class="card-heading">Order &amp; delivery</h2>
+          <dl class="detail-list shipping-list">
+            <dt>Buyer order no.</dt>
+            <dd>CEL/DEC/2026/AGP-595</dd>
+            <dt>Order date</dt>
+            <dd>09-12-2026</dd>
+            <dt>E-way bill no.</dt>
+            <dd>-</dd>
+            <dt>Transporter</dt>
+            <dd>By Bus</dd>
+            <dt>Buyer contact</dt>
+            <dd>Mr. Vijay</dd>
+            <dt>Destination</dt>
+            <dd>Jalandhar</dd>
+            <dt>LR No.</dt>
+            <dd>-</dd>
+          </dl>
+        </section>
+      </section>
+
+      <div class="items-wrap">
+        <table class="items" aria-label="Invoice items">
+          <thead>
+            <tr>
+              <th class="serial">No.</th>
+              <th class="particulars">Description</th>
+              <th class="hsn">HSN/SAC</th>
+              <th class="gst">GST</th>
+              <th class="part-no">Part no.</th>
+              <th class="qty">Qty</th>
+              <th class="unit">Unit</th>
+              <th class="rate">Rate (₹)</th>
+              <th class="amount">Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td class="description">Panther Pump 12 Volt DC</td>
+              <td>8431</td>
+              <td>18%</td>
+              <td>Panther 12 Volt</td>
+              <td>1.0</td>
+              <td>Nos.</td>
+              <td class="number">27,500.00</td>
+              <td class="number">27,500.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="summary" aria-label="Bank details and totals">
+        <section class="bank-card">
+          <h2 class="card-heading">Payment details</h2>
+          <p class="bank-name">Bank of Baroda</p>
+          <dl class="bank-list">
+            <dt>Account no.</dt>
+            <dd>36870200000468</dd>
+            <dt>Branch</dt>
+            <dd>Sector 14</dd>
+            <dt>IFSC / RTGS / NEFT</dt>
+            <dd>BARBOGOVERD</dd>
+          </dl>
+          <p class="jurisdiction">Subject to Udaipur jurisdiction only.</p>
+        </section>
+
+        <section class="totals-card">
+          <h2 class="card-heading">Invoice summary</h2>
+          <dl class="totals-list">
+            <div class="total-row">
+              <dt>Gross total</dt>
+              <dd>₹ 27,500.00</dd>
+            </div>
+            <div class="total-row">
+              <dt>Courier charges</dt>
+              <dd>₹ 500.00</dd>
+            </div>
+            <div class="total-row">
+              <dt>Taxable amount</dt>
+              <dd>₹ 28,000.00</dd>
+            </div>
+            <div class="total-row">
+              <dt>IGST @ 18%</dt>
+              <dd>₹ 5,040.00</dd>
+            </div>
+            <div class="total-row">
+              <dt>SGST @ 9%</dt>
+              <dd>-</dd>
+            </div>
+            <div class="total-row">
+              <dt>CGST @ 9%</dt>
+              <dd>-</dd>
+            </div>
+            <div class="total-row total-row--grand">
+              <dt>Bill amount</dt>
+              <dd>₹ 33,040.00</dd>
+            </div>
+          </dl>
+        </section>
+      </section>
+
+      <section class="amount-words" aria-label="Amount in words">
+        <p>
+          <strong>Amount in words</strong>
+          Thirty three thousand and forty only.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <section class="notes">
+          <h2>Terms &amp; notes</h2>
+          <ol>
+            <li>Goods once sold will not be taken back.</li>
+            <li>Interest will be charged after 15 days @24% per annum from date of dispatch.</li>
+            <li>Warranty does not cover burning due to electrical faults or misuse.</li>
+            <li>All disputes subject to Udaipur Jurisdiction.</li>
+          </ol>
+        </section>
+        <div class="signature">
+          <div class="signature-company">For Gurukripa Enterprises</div>
+          <div class="signature-line">Authorised Signatory</div>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

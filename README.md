@@ -98,6 +98,12 @@ in place, its invoice number is preserved, and totals are recalculated. The
 `Idempotency-Key` header is required for creation but not for edits. Cancelled
 invoices cannot be edited.
 
+Invoice creation and updates save the invoice without generating a PDF. Generate
+or refresh its PDF on demand with `POST /api/invoice/generateInvoicePdf/:id`;
+the PDF is saved in the `invoicePdfs` GridFS bucket. Download a ready PDF with
+`GET /api/invoice/getInvoicePdf/:id`. Editing an invoice invalidates its prior
+PDF until the next generation request.
+
 Invoice preview/create/revision bodies use customer and product IDs; quantities
 are decimal strings to avoid binary floating-point inputs:
 

@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Tax Invoice {{INVOICE_NUMBER}}</title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      :root {
+        color-scheme: light;
+        --ink: #000;
+        --muted: #000;
+        --line: #d8e1e1;
+        --accent: #147d78;
+        --accent-pale: #eaf4f2;
+        --paper: #fff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #e9eeee;
+        color: var(--ink);
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        font-size: 8.5pt;
+        font-weight: 600;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      h1,
+      h2,
+      h3,
+      strong,
+      b {
+        font-weight: 600;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 12mm auto;
+        padding: 12mm 14mm;
+        background: var(--paper);
+        box-shadow: 0 5mm 14mm rgb(32 51 59 / 12%);
+      }
+
+      .header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 8mm;
+        padding-bottom: 5mm;
+      }
+
+      .seller {
+        display: grid;
+        grid-template-columns: 21mm minmax(0, 1fr);
+        align-items: center;
+        gap: 4mm;
+      }
+
+      .logo {
+        width: 21mm;
+        height: 18mm;
+        object-fit: contain;
+      }
+
+      .company-name {
+        margin: 0 0 1.5mm;
+        color: #000;
+        font-size: 12pt;
+        font-weight: 600;
+        letter-spacing: 0.015em;
+      }
+
+      .seller-copy {
+        margin: 0;
+        color: var(--muted);
+        font-size: 8.5pt;
+        line-height: 1.5;
+      }
+
+      .seller-address,
+      .buyer-address {
+        white-space: pre-line;
+      }
+
+      .seller-ids {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1mm 5mm;
+        margin-top: 2mm;
+        color: var(--ink);
+        font-size: 8.5pt;
+      }
+
+      .document-title {
+        min-width: 48mm;
+        padding-top: 1mm;
+        text-align: right;
+      }
+
+      .document-title h1 {
+        margin: 0;
+        font-size: 18pt;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        line-height: 1.05;
+      }
+
+      .invoice-number {
+        margin: 2mm 0 0;
+        color: var(--muted);
+        font-size: 8.5pt;
+      }
+
+      .invoice-number strong {
+        color: var(--ink);
+      }
+
+      .metadata {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8mm;
+        padding: 2.5mm 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .meta-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 4mm;
+      }
+
+      .meta-label,
+      .section-label {
+        color: #000;
+        font-size: 8.5pt;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        /* text-transform: uppercase; */
+      }
+
+      .meta-value {
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .parties {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 11mm;
+        margin: 6mm 0;
+      }
+
+      .section-label {
+        display: flex;
+        align-items: center;
+        gap: 2mm;
+        margin: 0 0 3mm;
+        color: #000;
+      }
+
+      .section-label::before {
+        width: 5mm;
+        height: 0.6mm;
+        background: var(--accent);
+        content: "";
+      }
+
+      .buyer-name {
+        margin: 0 0 1.5mm;
+        font-size: 8.5pt;
+        font-weight: 600;
+      }
+
+      .buyer-address {
+        margin: 0 0 2mm;
+        color: var(--muted);
+        line-height: 1.35;
+        text-transform: uppercase;
+      }
+
+      .detail-list {
+        display: grid;
+        grid-template-columns: minmax(26mm, auto) minmax(0, 1fr);
+        gap: 1.2mm 3mm;
+        margin: 0;
+        line-height: 1.25;
+      }
+
+      .detail-list dt {
+        color: var(--muted);
+      }
+
+      .detail-list dd {
+        margin: 0;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .items {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      .items th,
+      .items td {
+        padding: 2mm 1.3mm;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: middle;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+
+      .items th {
+        border-bottom: 1px solid var(--accent);
+        background: var(--accent-pale);
+        color: #000;
+        font-size: 8.5pt;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        /* text-transform: uppercase; */
+      }
+
+      .items th:first-child,
+      .items td:first-child,
+      .items th:nth-child(4),
+      .items td:nth-child(4),
+      .items th:nth-child(6),
+      .items td:nth-child(6),
+      .items th:nth-child(7),
+      .items td:nth-child(7) {
+        text-align: center;
+      }
+
+      .items .serial {
+        width: 5%;
+      }
+
+      .items .description {
+        width: 22%;
+        font-weight: 600;
+      }
+
+      .items .hsn {
+        width: 10%;
+      }
+
+      .items .gst {
+        width: 7%;
+      }
+
+      .items .part-number {
+        width: 14%;
+      }
+
+      .items .quantity {
+        width: 6%;
+      }
+
+      .items .unit {
+        width: 7%;
+      }
+
+      .items .rate {
+        width: 14%;
+      }
+
+      .items .amount {
+        width: 15%;
+      }
+
+      .items .numeric {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .summary {
+        display: grid;
+        grid-template-columns: 1fr 0.9fr;
+        gap: 12mm;
+        margin-top: 6mm;
+        padding-bottom: 4mm;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .bank-name {
+        margin: 0 0 2mm;
+        font-size: 8.5pt;
+        font-weight: 600;
+      }
+
+      .bank-list {
+        display: grid;
+        grid-template-columns: 27mm minmax(0, 1fr);
+        gap: 1.2mm 3mm;
+        margin: 0;
+        line-height: 1.25;
+      }
+
+      .bank-list dt {
+        color: var(--muted);
+      }
+
+      .bank-list dd {
+        margin: 0;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .jurisdiction {
+        margin: 3mm 0 0;
+        color: var(--muted);
+        font-size: 8.5pt;
+      }
+
+      .totals {
+        margin: 0;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 4mm;
+        padding: 1mm 0;
+        line-height: 1.25;
+      }
+
+      .total-row dt {
+        color: var(--muted);
+      }
+
+      .total-row dd {
+        margin: 0;
+        font-weight: 600;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .total-row--grand {
+        margin-top: 1.5mm;
+        padding: 2mm 0 0;
+        border-top: 1.5px solid var(--accent);
+      }
+
+      .total-row--grand dt,
+      .total-row--grand dd {
+        color: #000;
+        font-size: 8.5pt;
+        font-weight: 600;
+      }
+
+      .amount-words {
+        display: flex;
+        align-items: center;
+        min-height: 13mm;
+        margin-top: 0;
+        padding: 2.5mm 0;
+        border-bottom: 1px solid var(--line);
+        line-height: 1.45;
+      }
+
+      .amount-words strong {
+        margin-right: 2mm;
+        color: #000;
+        font-size: 8.5pt;
+        letter-spacing: 0.1em;
+      }
+
+      .footer {
+        display: grid;
+        grid-template-columns: 1fr 0.75fr;
+        gap: 10mm;
+        margin-top: 4mm;
+      }
+
+      .footer h2 {
+        margin: 0 0 2.5mm;
+        color: #000;
+        font-size: 8.5pt;
+        letter-spacing: 0.1em;
+        /* text-transform: uppercase; */
+      }
+
+      .notes ol {
+        margin: 0;
+        padding-left: 4mm;
+        color: var(--muted);
+        font-size: 8.5pt;
+        line-height: 1.35;
+      }
+
+      .notes li + li {
+        margin-top: 0.5mm;
+      }
+
+      .signature {
+        display: flex;
+        align-self: start;
+        min-height: 30mm;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+      }
+
+      .signature-company {
+        font-weight: 600;
+      }
+
+      .signature-line {
+        width: 64mm;
+        padding-top: 2mm;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 8.5pt;
+        text-align: center;
+      }
+
+      @media screen and (max-width: 760px) {
+        .page {
+          width: 100%;
+          min-height: 100vh;
+          margin: 0;
+          padding: 8mm 6mm;
+          box-shadow: none;
+        }
+
+        .header {
+          gap: 3mm;
+        }
+
+        .seller {
+          grid-template-columns: 16mm minmax(0, 1fr);
+          gap: 2mm;
+        }
+
+        .logo {
+          width: 16mm;
+        }
+
+        .company-name {
+          text-transform: uppercase;
+          font-size: 9.5pt;
+        }
+
+        .document-title {
+          min-width: 0;
+        }
+
+        .document-title h1 {
+          font-size: 14pt;
+        }
+
+        .parties,
+        .summary,
+        .footer {
+          grid-template-columns: 1fr;
+          gap: 6mm;
+        }
+
+        .items-wrap {
+          overflow-x: auto;
+        }
+
+        .items {
+          min-width: 700px;
+        }
+      }
+
+      @media print {
+        html,
+        body {
+          width: 210mm;
+          min-height: 297mm;
+          background: var(--paper);
+        }
+
+        .page {
+          width: 210mm;
+          min-height: 297mm;
+          margin: 0;
+          box-shadow: none;
+        }
+
+        .items,
+        .items-wrap {
+          min-width: 0;
+          overflow: visible;
+        }
+
+        .header,
+        .metadata,
+        .parties,
+        .items tr,
+        .summary,
+        .amount-words,
+        .footer {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div class="seller">
+          <img class="logo" src="{{LOGO}}" alt="Gurukripa Enterprises logo" />
+          <div>
+            <h2 class="company-name">{{COMPANY_NAME}}</h2>
+            <p class="seller-copy">{{BUSINESS_DESCRIPTION}}</p>
+            <p class="seller-copy seller-address">{{COMPANY_ADDRESS}}</p>
+            <div class="seller-ids">
+              <span><strong>GSTIN:</strong> {{COMPANY_GSTIN}}</span>
+              <span><strong>PAN:</strong> {{COMPANY_PAN}}</span>
+            </div>
+          </div>
+        </div>
+        <div class="document-title">
+          <h1>Tax Invoice</h1>
+          <p class="invoice-number">Invoice no: <strong>{{INVOICE_NUMBER}}</strong></p>
+        </div>
+      </header>
+
+      <section class="metadata" aria-label="Invoice dates">
+        <div class="meta-item">
+          <span class="meta-label">Invoice date</span>
+          <span class="meta-value">{{INVOICE_DATE}}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Buyer order date</span>
+          <span class="meta-value">{{ORDER_DATE}}</span>
+        </div>
+      </section>
+
+      <section class="parties" aria-label="Buyer and order details">
+        <section>
+          <h2 class="section-label">Billed to</h2>
+          <p class="buyer-name">{{CUSTOMER_NAME}}</p>
+          <p class="buyer-address">{{CUSTOMER_ADDRESS}}</p>
+          <dl class="detail-list">
+            <dt>GSTIN</dt>
+            <dd>{{CUSTOMER_GSTIN}}</dd>
+            <dt>PAN</dt>
+            <dd>{{CUSTOMER_PAN}}</dd>
+            <dt>Contact Person</dt>
+            <dd>{{CUSTOMER_CONTACT}}</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2 class="section-label">Order &amp; delivery</h2>
+          <dl class="detail-list">
+            <dt>Buyer order no.</dt>
+            <dd>{{ORDER_NUMBER}}</dd>
+            <dt>Order date</dt>
+            <dd>{{ORDER_DATE}}</dd>
+            <dt>E-way bill no.</dt>
+            <dd>{{EWAY_BILL_NUMBER}}</dd>
+            <dt>Transporter</dt>
+            <dd>{{TRANSPORTER}}</dd>
+            <dt>Destination</dt>
+            <dd>{{DESTINATION}}</dd>
+            <dt>LR No.</dt>
+            <dd>{{LR_NUMBER}}</dd>
+          </dl>
+        </section>
+      </section>
+
+      <div class="items-wrap">
+        <table class="items" aria-label="Invoice items">
+          <thead>
+            <tr>
+              <th class="serial">No.</th>
+              <th class="description">Description</th>
+              <th class="hsn">HSN/SAC</th>
+              <th class="gst">GST</th>
+              <th class="part-number">Part no.</th>
+              <th class="quantity">Qty</th>
+              <th class="unit">Unit</th>
+              <th class="rate numeric">Rate (₹)</th>
+              <th class="amount numeric">Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody>{{ITEM_ROWS}}</tbody>
+        </table>
+      </div>
+
+      <section class="summary" aria-label="Payment details and totals">
+        <section>
+          <h2 class="section-label">Payment details</h2>
+          <p class="bank-name">{{BANK_NAME}}</p>
+          <dl class="bank-list">
+            <dt>Account no.</dt>
+            <dd>{{ACCOUNT_NUMBER}}</dd>
+            <dt>Branch</dt>
+            <dd>{{BANK_BRANCH}}</dd>
+            <dt>IFSC / RTGS / NEFT</dt>
+            <dd>{{BANK_IFSC}}</dd>
+          </dl>
+          <p class="jurisdiction">Subject to {{COMPANY_CITY}} jurisdiction only.</p>
+        </section>
+
+        <section>
+          <h2 class="section-label">Invoice summary</h2>
+          <dl class="totals">{{TOTAL_ROWS}}</dl>
+        </section>
+      </section>
+
+      <section class="amount-words" aria-label="Amount in words">
+        <strong>Amount in words:</strong>
+        <span>{{AMOUNT_IN_WORDS}}</span>
+      </section>
+
+      <footer class="footer">
+        <section class="notes">
+          <h2>Terms &amp; notes</h2>
+          <ol>{{NOTES}}</ol>
+        </section>
+        <div class="signature">
+          <div class="signature-company">For {{COMPANY_NAME}}</div>
+          <div class="signature-line">Authorised Signatory</div>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

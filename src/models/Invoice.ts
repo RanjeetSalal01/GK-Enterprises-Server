@@ -104,6 +104,12 @@ export class Invoice {
   @prop({ type: () => mongoose.Schema.Types.ObjectId })
   public pdfFileId?: mongoose.Types.ObjectId;
 
+  @prop({ type: () => Number, default: 0 })
+  public pdfVersion!: number;
+
+  @prop({ type: () => Number })
+  public pdfFileVersion?: number;
+
   @prop({ type: () => String, trim: true })
   public idempotencyKey?: string;
 
