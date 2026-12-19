@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tax Invoice INV-2026-052</title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #e7e9ed;
+        color: #080808;
+        font-family: Calibri, Arial, Helvetica, sans-serif;
+        font-size: 9pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 12mm 15mm;
+        margin: 12mm auto;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2mm 8mm rgb(0 0 0 / 18%);
+      }
+
+      .title {
+        margin: 0 0 6.5mm;
+        text-align: center;
+        font-size: 12pt;
+        font-weight: 700;
+      }
+
+      .invoice {
+        width: 100%;
+        border: 0.45mm solid #111;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .company {
+        position: relative;
+        min-height: 37mm;
+        padding: 4mm 3mm 2mm;
+        text-align: center;
+        border-bottom: 0.35mm solid #111;
+      }
+
+      .logo {
+        position: absolute;
+        top: 4mm;
+        left: 5mm;
+        width: 22mm;
+        height: 13mm;
+        object-fit: contain;
+      }
+
+      .company-name {
+        margin: 0 0 5mm;
+        font-size: 11pt;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .business-description {
+        margin: 0 0 1.5mm;
+        font-size: 7.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .company-address {
+        margin: 0 0 5mm;
+        font-size: 6.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .company-identifiers,
+      .invoice-meta,
+      .party-details,
+      .amount-words,
+      .invoice-footer {
+        display: grid;
+      }
+
+      .company-identifiers {
+        position: absolute;
+        right: 2mm;
+        bottom: 1.5mm;
+        left: 2mm;
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+        font-weight: 700;
+      }
+
+      .company-identifiers span:last-child {
+        text-align: right;
+      }
+
+      .invoice-meta {
+        position: relative;
+        grid-template-columns: 1fr 1fr;
+        min-height: 7mm;
+        border-bottom: 0.35mm solid #111;
+        font-weight: 700;
+      }
+
+      .invoice-meta::before {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 0.3mm;
+        background: #111;
+        content: "";
+        pointer-events: none;
+        transform: translateX(-50%);
+      }
+
+      .invoice-meta div {
+        display: flex;
+        align-items: center;
+        padding: 1.2mm 2mm;
+      }
+
+      .invoice-meta div + div {
+        justify-content: flex-end;
+        padding-right: 2mm;
+      }
+
+      .party-details {
+        grid-template-columns: 1fr 1fr;
+        min-height: 31.5mm;
+        border-bottom: 0.35mm solid #111;
+      }
+
+      .party-and-items {
+        position: relative;
+      }
+
+      .party-and-items::before {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 0.3mm;
+        background: #111;
+        content: "";
+        pointer-events: none;
+        transform: translateX(-50%);
+      }
+
+      .buyer,
+      .shipping {
+        padding: 1.5mm 2mm;
+        line-height: 1.55;
+      }
+
+      .buyer-row {
+        display: grid;
+        grid-template-columns: 14mm minmax(0, 1fr);
+        column-gap: 1mm;
+      }
+
+      .shipping-row {
+        display: grid;
+        grid-template-columns: 24mm minmax(0, 1fr);
+        column-gap: 1mm;
+      }
+
+      .shipping-row--destination {
+        grid-template-columns: 24mm 18mm 14mm minmax(0, 1fr);
+        column-gap: 1mm;
+      }
+
+      .label {
+        font-weight: 700;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      .items th,
+      .items td {
+        padding: 1mm 0.7mm;
+        border-right: 0.3mm solid #111;
+        border-bottom: 0.3mm solid #111;
+        text-align: center;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+        line-height: 1.35;
+      }
+
+      .items th:nth-child(4),
+      .items td:nth-child(4) {
+        border-right: 0;
+      }
+
+      .items th {
+        font-weight: 700;
+      }
+
+      .items tr > :last-child {
+        border-right: 0;
+      }
+
+      .items .description {
+        text-align: center;
+      }
+
+      .items .number {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .items .serial {
+        width: 9%;
+      }
+
+      .items .particulars {
+        width: 22%;
+      }
+
+      .items .hsn {
+        width: 10%;
+      }
+
+      .items .gst {
+        width: 9%;
+      }
+
+      .items .part-no {
+        width: 11%;
+      }
+
+      .items .qty {
+        width: 6%;
+      }
+
+      .items .unit {
+        width: 12%;
+      }
+
+      .items .rate {
+        width: 10.5%;
+      }
+
+      .items .amount {
+        width: 10.5%;
+      }
+
+      .items tbody tr {
+        height: 17mm;
+        counter-increment: invoice-item;
+      }
+
+      .items tbody {
+        counter-reset: invoice-item;
+      }
+
+      .items tbody .serial::before {
+        content: counter(invoice-item);
+      }
+
+      .summary {
+        display: grid;
+        grid-template-columns: calc(61% - 0.15mm) calc(39% + 0.15mm);
+        min-height: 35mm;
+        border-bottom: 0.35mm solid #111;
+      }
+
+      .bank-details {
+        padding: 2mm;
+        line-height: 1.65;
+        font-weight: 700;
+      }
+
+      .totals {
+        padding: 1.5mm 2mm;
+        border-left: 0.3mm solid #111;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 2mm;
+        line-height: 1.55;
+      }
+
+      .total-row .value {
+        font-weight: 700;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .bill-total {
+        margin-top: 0.5mm;
+        padding-top: 0.5mm;
+        border-top: 0.3mm solid #111;
+        font-weight: 700;
+      }
+
+      .amount-words {
+        grid-template-columns: auto 1fr;
+        gap: 1.5mm;
+        padding: 2mm;
+        border-bottom: 0.35mm solid #111;
+        font-weight: 700;
+      }
+
+      .invoice-footer {
+        grid-template-columns: 62% 38%;
+        min-height: 37.5mm;
+      }
+
+      .notes {
+        padding: 1.5mm 2mm;
+        line-height: 1.65;
+        counter-reset: invoice-note;
+      }
+
+      .notes-title {
+        margin-bottom: 0.5mm;
+        font-weight: 700;
+      }
+
+      .note {
+        display: flex;
+        gap: 1mm;
+        counter-increment: invoice-note;
+      }
+
+      .note::before {
+        content: counter(invoice-note) ".";
+      }
+
+      .signature {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 4mm 3mm 2mm;
+        text-align: right;
+        font-weight: 700;
+      }
+
+      .signature-name {
+        align-self: stretch;
+        text-align: center;
+      }
+
+      .signature > div:first-child {
+        align-self: stretch;
+        text-align: center;
+      }
+
+      @media print {
+        html,
+        body {
+          width: 210mm;
+          height: 297mm;
+          background: #fff;
+        }
+
+        .page {
+          width: 210mm;
+          height: 297mm;
+          margin: 0;
+          box-shadow: none;
+        }
+
+        .invoice,
+        .company,
+        .invoice-meta,
+        .party-details,
+        .summary,
+        .amount-words,
+        .invoice-footer,
+        .items tr {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="title">Tax Invoice</h1>
+
+      <article class="invoice">
+        <header class="company">
+          <img class="logo" src="./gke-logo.jpg" alt="GKE" />
+          <h2 class="company-name">GURUKRIPA ENTERPRISES</h2>
+          <p class="business-description">DEALS IN MINING &amp; COMMERCIAL EQUIPMENTS</p>
+          <p class="company-address">
+            59-SHASTRI NAGAR, OPPOSITE MAJOR MORNING COMPLEX, SECTOR-14,
+            UDAIPUR (RAJASTHAN) 313002
+          </p>
+          <div class="company-identifiers">
+            <span>GST NO:- 08BDKPS9264E1Z0</span>
+            <span>PAN:- BDKPS9264E</span>
+          </div>
+        </header>
+
+        <section class="invoice-meta">
+          <div>GST INVOICE NO:- INV-2026-052</div>
+          <div>DATE:- 09-12-2026</div>
+        </section>
+
+        <div class="party-and-items">
+          <section class="party-details">
+            <div class="buyer">
+              <div class="buyer-row">
+                <span class="label">Buyer:-</span><span>CHETAK ENTERPRISES LTD.</span>
+              </div>
+              <div class="buyer-row">
+                <span></span><span>Village- Guru Ki Beh Sahib Gurdwara Boparai<br />(Mehta Road) Dist.- Amritsar -143116</span>
+              </div>
+              <div class="buyer-row">
+                <span class="label">GST No:-</span><span>03AACCC1498H1ZU</span>
+              </div>
+              <div class="buyer-row">
+                <span class="label">PAN No:-</span><span>-</span>
+              </div>
+            </div>
+            <div class="shipping">
+              <div class="shipping-row">
+                <span class="label">Buyer Order No:-</span><span>CEL/DEC/2026/AGP-595</span>
+              </div>
+              <div class="shipping-row">
+                <span class="label">Order Date:-</span><span>09-12-2026</span>
+              </div>
+              <div class="shipping-row">
+                <span class="label">E-Way Bill No:-</span><span>-</span>
+              </div>
+              <div class="shipping-row">
+                <span class="label">Transporter:-</span><span>By Bus</span>
+              </div>
+              <div class="shipping-row">
+                <span class="label">Buyer Name:-</span><span>Mr. Vijay</span>
+              </div>
+              <div class="shipping-row shipping-row--destination">
+                <span class="label">Destination:-</span><span>Jalandhar</span>
+                <span class="label">LR No:-</span><span>-</span>
+              </div>
+            </div>
+          </section>
+
+          <table class="items">
+            <thead>
+              <tr>
+                <th class="serial">S.no.</th>
+                <th class="particulars">Particulars</th>
+                <th class="hsn">HSN/SAC</th>
+                <th class="gst">GST%</th>
+                <th class="part-no">Part No</th>
+                <th class="qty">Qty</th>
+                <th class="unit">Unit</th>
+                <th class="rate">Rate</th>
+                <th class="amount">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="serial"></td>
+                <td class="description">Panther Pump 12 Volt DC</td>
+                <td>8431</td>
+                <td>18%</td>
+                <td>Panther 12 Volt</td>
+                <td>1.0</td>
+                <td>Nos.</td>
+                <td class="number">27,500.00</td>
+                <td class="number">27,500.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <section class="summary">
+          <div class="bank-details">
+            <div>Subject to UDAIPUR Jurisdiction only</div>
+            <div>Our Bank Details: Bank of Baroda</div>
+            <div>Account No: 36870200000468</div>
+            <div>Branch: Sector 14</div>
+            <div>IFSC/RTGS/NEFT CODE: BARBOGOVERD</div>
+          </div>
+          <div class="totals">
+            <div class="total-row">
+              <span>Gross Total:-</span><span class="value">27,500.00</span>
+            </div>
+            <div class="total-row">
+              <span>Courier Charges:-</span><span class="value">500.00</span>
+            </div>
+            <div class="total-row">
+              <span>Taxable Amount</span><span class="value">28,000.00</span>
+            </div>
+            <div class="total-row">
+              <span>IGST @ 18.00%:-</span><span class="value">5,040.00</span>
+            </div>
+            <div class="total-row">
+              <span>SGST @ 9%:-</span><span class="value">-</span>
+            </div>
+            <div class="total-row">
+              <span>CGST @ 9%:-</span><span class="value">-</span>
+            </div>
+            <div class="total-row bill-total">
+              <span>Bill Amount:-</span><span class="value">₹ 33,040.00</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="amount-words">
+          <span>Amount in words:-</span>
+          <span>THIRTY THREE THOUSAND AND FORTY ONLY.</span>
+        </section>
+
+        <footer class="invoice-footer">
+          <div class="notes">
+            <div class="notes-title">Notes:-</div>
+            <div class="note">Goods once sold will not be taken back.</div>
+            <div class="note">
+              <span>
+                Interest will be charged after 15 days @24% per annum<br />
+                from date of dispatch.
+              </span>
+            </div>
+            <div class="note">Warranty does not cover burning due to electrical faults or misuse.</div>
+            <div class="note">All disputes subject to Udaipur Jurisdiction.</div>
+          </div>
+          <div class="signature">
+            <div>For GURUKRIPA ENTERPRISES</div>
+            <div class="signature-name">Authorised Signatory</div>
+          </div>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

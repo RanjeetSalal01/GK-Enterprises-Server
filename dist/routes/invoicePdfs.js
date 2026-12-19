@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const invoicePdfController_1 = require("../controllers/invoicePdfController");
+const router = (0, express_1.Router)();
+router.put('/:invoiceId/pdf', invoicePdfController_1.uploadInvoicePdfController);
+router.get('/:invoiceId/pdf', invoicePdfController_1.downloadInvoicePdfController);
+router.post('/:invoiceId/regenerate-pdf', invoicePdfController_1.generateInvoicePdfController);
+router.post('/:invoiceId/pdf/generate', invoicePdfController_1.generateInvoicePdfController);
+exports.default = router;
