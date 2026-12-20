@@ -15,7 +15,7 @@
         color-scheme: light;
         --ink: #000;
         --muted: #000;
-        --line: #d8e1e1;
+        --line: black;
         --accent: #147d78;
         --accent-pale: #eaf4f2;
         --paper: #fff;
@@ -533,18 +533,17 @@
         </div>
         <div class="document-title">
           <h1>Tax Invoice</h1>
-          <p class="invoice-number">Invoice no: <strong>{{INVOICE_NUMBER}}</strong></p>
         </div>
       </header>
 
       <section class="metadata" aria-label="Invoice dates">
         <div class="meta-item">
-          <span class="meta-label">Invoice date</span>
-          <span class="meta-value">{{INVOICE_DATE}}</span>
+          <span class="meta-label">Invoice No:</span>
+          <span class="meta-value">{{INVOICE_NUMBER}}</span>
         </div>
         <div class="meta-item">
-          <span class="meta-label">Buyer order date</span>
-          <span class="meta-value">{{ORDER_DATE}}</span>
+          <span class="meta-label">Date</span>
+          <span class="meta-value">{{INVOICE_DATE}}</span>
         </div>
       </section>
 

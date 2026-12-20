@@ -18,10 +18,15 @@ export const createAndUpdateInvoice = async (req: Request, res: Response) => {
     req.get("Idempotency-Key") ?? "",
   );
   if (!invoice) throw new HttpError(500, "Invoice could not be saved.");
-  return res.status(isUpdate ? 200 : 201).json({ success: true, data: invoice });
+  return res
+    .status(isUpdate ? 200 : 201)
+    .json({ success: true, data: invoice });
 };
 
-export const generateInvoicePdfController = async (req: Request, res: Response) => {
+export const generateInvoicePdfController = async (
+  req: Request,
+  res: Response,
+) => {
   const id = req.params.id;
   if (typeof id !== "string" || !isValidObjectId(id)) {
     throw new HttpError(400, "Invalid invoice id.");
@@ -53,7 +58,10 @@ export const downloadInvoicePdf = async (
 
   const pdf = await openInvoicePdf(id);
   res.setHeader("Content-Type", "application/pdf");
-  res.setHeader("Content-Disposition", `attachment; filename="${pdf.filename}"`);
+  res.setHeader(
+    "Content-Disposition",
+    `attachment; filename="${pdf.filename}"`,
+  );
   pdf.stream.on("error", next);
   pdf.stream.pipe(res);
 };
@@ -64,7 +72,10 @@ export const getInvoices = async (req: Request, res: Response) => {
     "buyerOrderNo",
     "destination",
   ]);
-  const data = await InvoiceModel.find(filter)
+  const data = await InvoiceModel.find({
+    ...filter,
+    status: { $ne: "CANCELLED" },
+  })
     .populate("customer")
     .populate("productInfo.product")
     .sort({ invoiceDate: -1, _id: -1 })
@@ -108,16 +119,4 @@ export const deleteInvoice = async (req: Request, res: Response) => {
       data: invoice,
     });
   }
-
-  const existing = await InvoiceModel.findById(id)
-    .populate("customer")
-    .populate("productInfo.product")
-    .lean();
-  if (!existing) throw new HttpError(404, "Invoice not found.");
-
-  return res.json({
-    success: true,
-    message: "Invoice is already cancelled.",
-    data: existing,
-  });
 };
