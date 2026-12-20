@@ -15,7 +15,7 @@
         color-scheme: light;
         --ink: #000;
         --muted: #000;
-        --line: #d8e1e1;
+        --line: black;
         --accent: #147d78;
         --accent-pale: #eaf4f2;
         --paper: #fff;
@@ -190,6 +190,7 @@
         margin: 0 0 2mm;
         color: var(--muted);
         line-height: 1.35;
+        text-transform: uppercase;
       }
 
       .detail-list {
@@ -525,25 +526,24 @@
             <p class="seller-copy">{{BUSINESS_DESCRIPTION}}</p>
             <p class="seller-copy seller-address">{{COMPANY_ADDRESS}}</p>
             <div class="seller-ids">
-              <span><strong>GSTIN</strong> {{COMPANY_GSTIN}}</span>
-              <span><strong>PAN</strong> {{COMPANY_PAN}}</span>
+              <span><strong>GSTIN:</strong> {{COMPANY_GSTIN}}</span>
+              <span><strong>PAN:</strong> {{COMPANY_PAN}}</span>
             </div>
           </div>
         </div>
         <div class="document-title">
           <h1>Tax Invoice</h1>
-          <p class="invoice-number">Invoice no. <strong>{{INVOICE_NUMBER}}</strong></p>
         </div>
       </header>
 
       <section class="metadata" aria-label="Invoice dates">
         <div class="meta-item">
-          <span class="meta-label">Invoice date</span>
-          <span class="meta-value">{{INVOICE_DATE}}</span>
+          <span class="meta-label">Invoice No:</span>
+          <span class="meta-value">{{INVOICE_NUMBER}}</span>
         </div>
         <div class="meta-item">
-          <span class="meta-label">Buyer order date</span>
-          <span class="meta-value">{{ORDER_DATE}}</span>
+          <span class="meta-label">Date</span>
+          <span class="meta-value">{{INVOICE_DATE}}</span>
         </div>
       </section>
 

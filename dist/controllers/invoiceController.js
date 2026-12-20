@@ -9,7 +9,9 @@ export const createAndUpdateInvoice = async (req, res) => {
     const invoice = await createOrUpdateInvoice(req.body, req.get("Idempotency-Key") ?? "");
     if (!invoice)
         throw new HttpError(500, "Invoice could not be saved.");
-    return res.status(isUpdate ? 200 : 201).json({ success: true, data: invoice });
+    return res
+        .status(isUpdate ? 200 : 201)
+        .json({ success: true, data: invoice });
 };
 export const generateInvoicePdfController = async (req, res) => {
     const id = req.params.id;
@@ -48,7 +50,10 @@ export const getInvoices = async (req, res) => {
         "buyerOrderNo",
         "destination",
     ]);
-    const data = await InvoiceModel.find(filter)
+    const data = await InvoiceModel.find({
+        ...filter,
+        status: { $ne: "CANCELLED" },
+    })
         .populate("customer")
         .populate("productInfo.product")
         .sort({ invoiceDate: -1, _id: -1 })
@@ -84,15 +89,4 @@ export const deleteInvoice = async (req, res) => {
             data: invoice,
         });
     }
-    const existing = await InvoiceModel.findById(id)
-        .populate("customer")
-        .populate("productInfo.product")
-        .lean();
-    if (!existing)
-        throw new HttpError(404, "Invoice not found.");
-    return res.json({
-        success: true,
-        message: "Invoice is already cancelled.",
-        data: existing,
-    });
 };
